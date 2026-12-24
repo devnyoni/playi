@@ -24,6 +24,14 @@ function formatAuthError(error: unknown, lang: Language): string {
 
   if (lang === 'en') {
     switch (code) {
+      case 'auth/unauthorized-domain':
+        return `This domain (${window.location.hostname}) is not authorized in Firebase yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.`;
+      case 'auth/popup-blocked':
+        return 'Sign-in popup was blocked by your browser. Allow popups for this site and try again.';
+      case 'auth/network-request-failed':
+        return 'Network error. Check your connection and try again.';
+      case 'auth/configuration-not-found':
+        return 'Firebase Sign-in is not configured yet for this project. Enable Google and Email/Password in Firebase Console → Authentication → Sign-in method.';
       case 'auth/email-already-in-use':
         return 'This email is already registered. Try signing in instead.';
       case 'auth/invalid-email':
@@ -41,11 +49,21 @@ function formatAuthError(error: unknown, lang: Language): string {
       case 'auth/too-many-requests':
         return 'Too many attempts. Please wait a moment and try again.';
       default:
-        return 'Could not complete sign-in. Please try again.';
+        return code
+          ? `Could not complete sign-in (${code}). Please try again.`
+          : 'Could not complete sign-in. Please try again.';
     }
   }
 
   switch (code) {
+    case 'auth/unauthorized-domain':
+      return `Domain hii (${window.location.hostname}) haijaongezwa kwenye Firebase bado. Iongeze kwenye Firebase Console → Authentication → Settings → Authorized domains.`;
+    case 'auth/popup-blocked':
+      return 'Kivinjari kimezuia kidirisha cha kuingia. Ruhusu popups kwenye tovuti hii kisha jaribu tena.';
+    case 'auth/network-request-failed':
+      return 'Tatizo la mtandao. Angalia intaneti yako kisha jaribu tena.';
+    case 'auth/configuration-not-found':
+      return 'Mfumo wa kuingia haujawashwa kwenye Firebase Console (Authentication → Sign-in method).';
     case 'auth/email-already-in-use':
       return 'Barua pepe hii tayari imesajiliwa. Jaribu kuingia badala yake.';
     case 'auth/invalid-email':
@@ -63,7 +81,9 @@ function formatAuthError(error: unknown, lang: Language): string {
     case 'auth/too-many-requests':
       return 'Majaribio mengi. Subiri kidogo kisha jaribu tena.';
     default:
-      return 'Imeshindikana kukamilisha. Tafadhali jaribu tena.';
+      return code
+        ? `Imeshindikana kukamilisha (${code}). Tafadhali jaribu tena.`
+        : 'Imeshindikana kukamilisha. Tafadhali jaribu tena.';
   }
 }
 
