@@ -1,0 +1,6 @@
+{
+  "name": "nyoni-play",
+  "description": "Tafuta, sikiliza na pakua muziki wa MP3 kwa urahisi na haraka kupitia nyoni-play.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

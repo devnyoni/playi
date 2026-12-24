@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: nyoni-play
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npx tsx server.ts
+    healthCheckPath: /api/music/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MUSIC_API_URL
+        sync: false

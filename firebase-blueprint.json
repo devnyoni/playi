@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile isolated per authenticated owner and readable by verified admins.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown inside their nyoni-play account.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Account email address (PII restricted to owner and verified admin).",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional avatar URL.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SavedTrack": {
+      "title": "Saved Track",
+      "description": "A song bookmarked by a user into their personal nyoni-play library.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Stable track identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who saved the track.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Song title.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "artist": {
+          "type": "string",
+          "description": "Artist or channel name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "duration": {
+          "type": "string",
+          "description": "Formatted track duration such as 3:33.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "thumbnail": {
+          "type": "string",
+          "format": "uri",
+          "description": "Cover artwork URL.",
+          "maxLength": 500
+        },
+        "query": {
+          "type": "string",
+          "description": "Search query used to re-resolve fresh audio streams.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the track was saved."
+        }
+      },
+      "required": ["id", "ownerId", "title", "artist", "duration", "thumbnail", "query", "createdAt"]
+    },
+    "DownloadEntry": {
+      "title": "Download Entry",
+      "description": "A record of a track downloaded by a user via nyoni-play.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique download entry identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who downloaded the track.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Song title.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "artist": {
+          "type": "string",
+          "description": "Artist or channel name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "duration": {
+          "type": "string",
+          "description": "Formatted track duration such as 3:33.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "thumbnail": {
+          "type": "string",
+          "format": "uri",
+          "description": "Cover artwork URL.",
+          "maxLength": 500
+        },
+        "query": {
+          "type": "string",
+          "description": "Search query used to re-resolve fresh download tokens.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the download occurred."
+        }
+      },
+      "required": ["id", "ownerId", "title", "artist", "duration", "thumbnail", "query", "createdAt"]
+    },
+    "SiteConfig": {
+      "title": "Site Configuration",
+      "description": "Public non-PII site settings managed exclusively by verified admins.",
+      "type": "object",
+      "properties": {
+        "channelUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "WhatsApp channel invite URL.",
+          "maxLength": 300
+        },
+        "announcementSw": {
+          "type": "string",
+          "description": "Optional Swahili announcement message.",
+          "maxLength": 240
+        },
+        "announcementEn": {
+          "type": "string",
+          "description": "Optional English announcement message.",
+          "maxLength": 240
+        },
+        "showAnnouncement": {
+          "type": "boolean",
+          "description": "Whether to display the announcement banner."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the admin who last updated settings.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when settings were updated."
+        }
+      },
+      "required": ["channelUrl", "announcementSw", "announcementEn", "showAnnouncement", "updatedBy", "updatedAt"]
+    },
+    "FeaturedTrack": {
+      "title": "Featured Track",
+      "description": "Curated quick-pick track managed by verified admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Track identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Song title.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "artist": {
+          "type": "string",
+          "description": "Artist name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "genre": {
+          "type": "string",
+          "description": "Genre label.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "query": {
+          "type": "string",
+          "description": "Search query string.",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the track is visible publicly."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the admin who created the entry.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        }
+      },
+      "required": ["id", "title", "artist", "genre", "query", "isActive", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only user profile document; list access strictly reserved for verified admins."
+    },
+    "/users/{userId}/savedTracks/{trackId}": {
+      "schema": {
+        "$ref": "#/entities/SavedTrack"
+      },
+      "description": "Subcollection of favorite tracks saved by the owner."
+    },
+    "/users/{userId}/downloads/{downloadId}": {
+      "schema": {
+        "$ref": "#/entities/DownloadEntry"
+      },
+      "description": "Subcollection of tracks downloaded by the owner."
+    },
+    "/siteConfig/{configId}": {
+      "schema": {
+        "$ref": "#/entities/SiteConfig"
+      },
+      "description": "Public site configuration managed exclusively by verified admins."
+    },
+    "/featuredTracks/{trackId}": {
+      "schema": {
+        "$ref": "#/entities/FeaturedTrack"
+      },
+      "description": "Admin-curated featured music picks displayed on the Discover page."
+    }
+  }
+}
